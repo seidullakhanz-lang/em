@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<title>Рефлексия 6 оқушы</title>
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(#020024, #090979, #000);
+    color: white;
+    text-align: center;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 20px;
+}
+
+.card {
+    border: 1px solid white;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+.stars span {
+    font-size: 25px;
+    cursor: pointer;
+    color: gray;
+}
+.stars span.active {
+    color: gold;
+}
+
+.rocket {
+    font-size: 30px;
+    transition: transform 0.5s;
+}
+</style>
+</head>
+
+<body>
+
+<h2>🌌 Сабақты бағала (6 оқушы)</h2>
+
+<div class="container" id="students"></div>
+
+<h3>📊 Жалпы нәтиже:</h3>
+<p>1 ⭐: <span id="r1">0</span></p>
+<p>2 ⭐: <span id="r2">0</span></p>
+<p>3 ⭐: <span id="r3">0</span></p>
+<p>4 ⭐: <span id="r4">0</span></p>
+<p>5 ⭐: <span id="r5">0</span></p>
+
+<script>
+let counts = [0,0,0,0,0];
+let studentRates = [0,0,0,0,0,0];
+
+// 6 оқушыны шығару
+let container = document.getElementById("students");
+
+for (let i = 0; i < 6; i++) {
+    let div = document.createElement("div");
+    div.className = "card";
+
+    div.innerHTML = `
+        <h4>Оқушы ${i+1}</h4>
+        <div class="stars" id="stars${i}">
+            ${[1,2,3,4,5].map(n => 
+                `<span onclick="rate(${i}, ${n})">★</span>`
+            ).join("")}
+        </div>
+        <div class="rocket" id="rocket${i}">🚀</div>
+    `;
+
+    container.appendChild(div);
+}
+
+function rate(student, n) {
+
+    // ескі таңдауды алып тастау
+    if (studentRates[student] !== 0) {
+        counts[studentRates[student]-1]--;
+    }
+
+    // жаңа таңдау
+    studentRates[student] = n;
+    counts[n-1]++;
+
+    // жұлдыз бояу
+    let stars = document.querySelectorAll("#stars"+student+" span");
+    stars.forEach((s, i) => {
+        s.classList.toggle("active", i < n);
+    });
+
+    // ракета қозғалысы
+    let rocket = document.getElementById("rocket"+student);
+    rocket.style.transform = "translateY(-" + (n*10) + "px)";
+
+    // статистика жаңарту
+    for (let i = 1; i <= 5; i++) {
+        document.getElementById("r"+i).innerText = counts[i-1];
+    }
+}
+</script>
+
+</body>
+</html>
